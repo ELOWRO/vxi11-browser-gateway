@@ -1,0 +1,15 @@
+{
+  "name": "vxi11-browser-gateway",
+  "version": "1.0.0",
+  "description": "Let a web page reach VXI-11 and SCPI-socket instruments on the local network, through the VXI-11 Browser Gateway app for macOS.",
+  "type": "module",
+  "main": "vxi11-browser-gateway.js",
+  "exports": "./vxi11-browser-gateway.js",
+  "files": ["vxi11-browser-gateway.js"],
+  "keywords": ["vxi-11", "scpi", "visa", "lxi", "instrument", "test-and-measurement", "gpib", "browser"],
+  "homepage": "https://vxi11.elowro.com",
+  "repository": { "type": "git", "url": "git+https://github.com/ELOWRO/vxi11-browser-gateway.git" },
+  "bugs": { "url": "https://github.com/ELOWRO/vxi11-browser-gateway/issues" },
+  "author": "ELOWRO",
+  "license": "MIT"
+}

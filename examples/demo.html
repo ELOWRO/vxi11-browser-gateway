@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VXI-11 Browser Gateway demo</title>
+<style>
+  body { font: 15px -apple-system, system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  input { width: 100%; font: inherit; padding: 6px; box-sizing: border-box; }
+  button { font: inherit; margin: 8px 8px 0 0; }
+  pre { background: #f2f2f2; padding: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>VXI-11 Browser Gateway demo</h1>
+<p>Asks the VXI-11 Browser Gateway app on this Mac for an instrument, then sends it a command.</p>
+<label>Address <input id="address" value="TCPIP0::localhost::gpib0,11::INSTR"></label>
+<label>Command <input id="command" value="*IDN?"></label>
+<button id="status">Status</button><button id="query">Connect and query</button>
+<pre id="log"></pre>
+<script type="module">
+  import { VXI11BrowserGateway } from "../vxi11-browser-gateway.js";
+  const log = (line) => { document.getElementById("log").textContent += line + "\n"; };
+  document.getElementById("status").onclick = async () => {
+    try { log(JSON.stringify(await VXI11BrowserGateway.status())); } catch (e) { log(`${e.code}: ${e.message}`); }
+  };
+  document.getElementById("query").onclick = async () => {
+    try {
+      const gateway = await VXI11BrowserGateway.connect();
+      const instrument = await gateway.open(document.getElementById("address").value);
+      log(await instrument.query(document.getElementById("command").value));
+      await instrument.close();
+    } catch (e) { log(`${e.code}: ${e.message}`); }
+  };
+</script>
+</body>
+</html>
