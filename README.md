@@ -1,18 +1,46 @@
-# vxi11-browser-gateway
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/banner-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/banner-light.png" width="100%" alt="VXI-11 Browser Gateway: your network instruments, in the browser. npm install vxi11-browser-gateway">
+</picture>
 
-Let a web page talk to measuring instruments on the local network: VXI-11 instruments and GPIB gateways, and raw
-SCPI sockets. A browser cannot speak VXI-11 or open a socket, so the page calls the
-[VXI-11 Browser Gateway](https://vxi11.elowro.com) app on the user's Mac, which carries each call to the instrument.
-The user allows each website once, in the app.
+<p align="center">
+  <a href="https://www.npmjs.com/package/vxi11-browser-gateway"><img src="https://img.shields.io/npm/v/vxi11-browser-gateway?color=0b6113&label=npm" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b6113" alt="MIT license"></a>
+  <a href="https://vxi11.elowro.com/web/"><img src="https://img.shields.io/badge/app-Mac%20%C2%B7%20Windows%20%C2%B7%20Linux-0b6113" alt="The app: Mac, Windows, Linux"></a>
+</p>
 
-This library is the page's side. It needs the app, from the Mac App Store, running on the same Mac.
+Let a web page talk to the measuring instruments on the local network: VXI-11 instruments and GPIB gateways, and raw
+SCPI sockets.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/how-it-works-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/how-it-works-light.png" width="100%" alt="Two browser windows on the user's computer reach the VXI-11 Browser Gateway app on 127.0.0.1, and the app reaches a multimeter, an oscilloscope and a power supply on the local network over VXI-11 and SCPI.">
+</picture>
+
+## Why
+
+A browser cannot speak VXI-11 or open a socket. So the page calls the
+[VXI-11 Browser Gateway](https://vxi11.elowro.com/web/) app on the user's computer, on `127.0.0.1`, and the app carries
+each call to the instrument. The app runs on Mac, Windows and Linux.
+
+This library is the page's side: one file of JavaScript, with no dependencies and no build step.
+
+## The user allows each website
+
+A website reaches nothing until the user allows it, once, in the app. The app lists the websites it allows; removing
+one closes whatever it had open.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/allow-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/allow-light.png" width="300" alt="The app's panel: a website asks to use the instruments, with Don't Allow and Allow, above the websites already allowed.">
+</picture>
 
 ## Use
 
 From a CDN, pinned to a version:
 
 ```js
-import { VXI11BrowserGateway } from "https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.0/vxi11-browser-gateway.js";
+import { VXI11BrowserGateway } from "https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/vxi11-browser-gateway.js";
 ```
 
 or from npm (`npm install vxi11-browser-gateway`):
@@ -25,7 +53,7 @@ Then:
 
 ```js
 const gateway = await VXI11BrowserGateway.connect();   // the user allows this site once, in the app
-const found = await gateway.scan();                    // VXI-11 instruments and gateways on the Mac's networks
+const found = await gateway.scan();                    // VXI-11 instruments and gateways on the computer's networks
 const dmm = await gateway.open(found[0].resource);     // or any VISA name: TCPIP0::192.168.1.20::inst0::INSTR
 console.log(await dmm.query("*IDN?"));
 await dmm.close();
@@ -41,9 +69,9 @@ await dmm.close();
 - `gateway.open(address)`: a session to a VISA address, `TCPIP[n]::host[::device]::INSTR` for VXI-11 or
   `TCPIP[n]::host::port::SOCKET` for a raw SCPI socket. Returns an instrument with `write(data)`, `read()`,
   `query(data)`, `clear()`, `statusByte()` and `close()`.
-- `gateway.scan({ progress, signal })`: looks through the Mac's networks for VXI-11 and resolves with what answers:
-  `{ address, hostname, kind, resource, identity, instruments, thisMac }`. `progress` hears each state on the way;
-  an `AbortSignal` as `signal` stops the scan.
+- `gateway.scan({ progress, signal })`: looks through the networks of the user's computer for VXI-11 and resolves with
+  what answers: `{ address, hostname, kind, resource, identity, instruments, thisMac }`, where `thisMac` marks the
+  user's own computer. `progress` hears each state on the way; an `AbortSignal` as `signal` stops the scan.
 - `VXI11BrowserGateway.port`: the app's port, 48888. Set it when the user changed it in the app.
 
 ## Errors
@@ -58,7 +86,7 @@ Every failure is a `VXI11BrowserGatewayError` with a `code`:
 | `not-allowed` | the user did not allow this site |
 | `busy` | too many sites are waiting for the user's answer |
 | `bad-address` | the address is not one the app understands |
-| `this-mac` | a raw socket to the Mac itself is not opened |
+| `this-mac` | a raw socket to the user's own computer is not opened |
 | `not-scpi-port` | a raw socket goes only to ports 4000, 5024, 5025 and 5555 |
 | `no-session` | the session is closed |
 | `unsupported` | the instrument cannot do that |
@@ -70,9 +98,19 @@ Every failure is a `VXI11BrowserGatewayError` with a `code`:
 
 ## Browsers
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/two-ways-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/two-ways-light.png" width="100%" alt="Chrome, Edge and Firefox call the app over HTTP on 127.0.0.1:48888; Safari's calls go through the Safari extension inside the app.">
+</picture>
+
 Chrome, Edge and Firefox call the app on `127.0.0.1` directly; Chrome asks the user once about the local network.
 Safari blocks a secure page from calling `127.0.0.1`, so in Safari the calls go through the extension that ships
-inside the app, which the user turns on in Safari's settings. The library picks the way by itself.
+inside the Mac app, which the user turns on in Safari's settings. The library picks the way by itself.
+
+## The app
+
+[VXI-11 Browser Gateway](https://vxi11.elowro.com/web/) comes from the Mac App Store, the Microsoft Store and the Snap
+Store. It is free on Linux, and a subscription with a free trial on Mac and Windows.
 
 ## Versions
 

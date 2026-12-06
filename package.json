@@ -1,7 +1,7 @@
 {
   "name": "vxi11-browser-gateway",
-  "version": "1.0.0",
-  "description": "Let a web page reach VXI-11 and SCPI-socket instruments on the local network, through the VXI-11 Browser Gateway app for macOS.",
+  "version": "1.0.1",
+  "description": "Let a web page reach VXI-11 and SCPI-socket instruments on the local network, through the VXI-11 Browser Gateway app for Mac, Windows and Linux.",
   "type": "module",
   "main": "vxi11-browser-gateway.js",
   "exports": "./vxi11-browser-gateway.js",
