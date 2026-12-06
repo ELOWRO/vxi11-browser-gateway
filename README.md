@@ -1,20 +1,20 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/banner-dark.png">
-  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/banner-light.png" width="100%" alt="VXI-11 Browser Gateway: your network instruments, in the browser. npm install vxi11-browser-gateway">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/banner-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/banner-light.png" width="100%" alt="VXI-11 Browser Gateway: your network instruments, in the browser. npm install vxi11-browser-gateway">
 </picture>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/vxi11-browser-gateway"><img src="https://img.shields.io/npm/v/vxi11-browser-gateway?color=0b6113&label=npm" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b6113" alt="MIT license"></a>
-  <a href="https://vxi11.elowro.com/web/"><img src="https://img.shields.io/badge/app-Mac%20%C2%B7%20Windows%20%C2%B7%20Linux-0b6113" alt="The app: Mac, Windows, Linux"></a>
+  <a href="https://www.npmjs.com/package/vxi11-browser-gateway"><img src="https://img.shields.io/npm/v/vxi11-browser-gateway?color=005dd3&label=npm" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-005dd3" alt="MIT license"></a>
+  <a href="https://vxi11.elowro.com/web/"><img src="https://img.shields.io/badge/app-Mac%20%C2%B7%20Windows%20%C2%B7%20Linux-005dd3" alt="The app: Mac, Windows, Linux"></a>
 </p>
 
 Let a web page talk to the measuring instruments on the local network: VXI-11 instruments and GPIB gateways, and raw
 SCPI sockets.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/how-it-works-dark.png">
-  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/how-it-works-light.png" width="100%" alt="Two browser windows on the user's computer reach the VXI-11 Browser Gateway app on 127.0.0.1, and the app reaches a multimeter, an oscilloscope and a power supply on the local network over VXI-11 and SCPI.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/how-it-works-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/how-it-works-light.png" width="100%" alt="Two browser windows on the user's computer reach the VXI-11 Browser Gateway app on 127.0.0.1, and the app reaches a multimeter, an oscilloscope and a power supply on the local network over VXI-11 and SCPI.">
 </picture>
 
 ## Why
@@ -31,8 +31,8 @@ A website reaches nothing until the user allows it, once, in the app. The app li
 one closes whatever it had open.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/allow-dark.png">
-  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/allow-light.png" width="300" alt="The app's panel: a website asks to use the instruments, with Don't Allow and Allow, above the websites already allowed.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/allow-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/allow-light.png" width="300" alt="The app's panel: a website asks to use the instruments, with Don't Allow and Allow, above the websites already allowed.">
 </picture>
 
 ## Use
@@ -40,7 +40,7 @@ one closes whatever it had open.
 From a CDN, pinned to a version:
 
 ```js
-import { VXI11BrowserGateway } from "https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/vxi11-browser-gateway.js";
+import { VXI11BrowserGateway } from "https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/vxi11-browser-gateway.js";
 ```
 
 or from npm (`npm install vxi11-browser-gateway`):
@@ -99,8 +99,8 @@ Every failure is a `VXI11BrowserGatewayError` with a `code`:
 ## Browsers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/two-ways-dark.png">
-  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.1/images/two-ways-light.png" width="100%" alt="Chrome, Edge and Firefox call the app over HTTP on 127.0.0.1:48888; Safari's calls go through the Safari extension inside the app.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/two-ways-dark.png">
+  <img src="https://cdn.jsdelivr.net/gh/ELOWRO/vxi11-browser-gateway@1.0.2/images/two-ways-light.png" width="100%" alt="Chrome, Edge and Firefox call the app over HTTP on 127.0.0.1:48888; Safari's calls go through the Safari extension inside the app.">
 </picture>
 
 Chrome, Edge and Firefox call the app on `127.0.0.1` directly; Chrome asks the user once about the local network.
